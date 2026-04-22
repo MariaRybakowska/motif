@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* Token meanings + agent copy: docs/MOTIF_PLATFORM_FOR_AGENTS.md */
+
+:root {
+  /* Motif platform — white canvas; warm neutrals on components; accent = wordmark dot only */
+  --motif-bg: #ffffff;
+  --motif-surface: #faf8f4;
+  --motif-surface-2: #f0ebe3;
+  --motif-ink: #0f0f0e;
+  --motif-muted: #5a6470;
+  --motif-accent: #c1440e;
+  --motif-accent-tint: #f9ede7;
+  --motif-paper: #faf8f4;
+  --motif-line: #e4dfd6;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-motif-bg: var(--motif-bg);
+  --color-motif-surface: var(--motif-surface);
+  --color-motif-surface-2: var(--motif-surface-2);
+  --color-motif-ink: var(--motif-ink);
+  --color-motif-muted: var(--motif-muted);
+  --color-motif-accent: var(--motif-accent);
+  --color-motif-accent-tint: var(--motif-accent-tint);
+  --color-motif-paper: var(--motif-paper);
+  --color-motif-line: var(--motif-line);
+}
+
+body {
+  background: var(--motif-bg);
+  color: var(--motif-ink);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--motif-accent) 14%, transparent);
+  color: var(--motif-ink);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+  .print-paper {
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .markdown-editor-panel {
+    display: none !important;
+  }
+  .brief-print-root {
+    position: static !important;
+    inset: auto !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    z-index: auto !important;
+    display: flex !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .result-view-tablist {
+    display: none !important;
+  }
+}
